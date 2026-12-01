@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROBOT R</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100dvh;
+      width: 100%;
+      overflow: hidden;
+      background: #03060b;
+      color: #e6fbff;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .app {
+      height: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+      padding: 8px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(0, 240, 255, 0.1), transparent 62%),
+        linear-gradient(180deg, #040811 0%, #03060b 100%);
+    }
+
+    .header {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+
+    .top-meta {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 2px;
+    }
+
+    .fps-badge {
+      background: #06151f;
+      border: 1px solid #00c8dc;
+      color: #00f0ff;
+      border-radius: 7px;
+      padding: 2px 7px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      font-variant-numeric: tabular-nums;
+      box-shadow: 0 0 8px rgba(0, 240, 255, 0.25);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .brand-word {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      color: #00f0ff;
+      text-shadow: 0 0 12px rgba(0, 240, 255, 0.7);
+    }
+
+    .brand-r-badge {
+      width: 27px;
+      height: 27px;
+      border-radius: 8px;
+      background: #06131a;
+      border: 2px solid #00e5ff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 900;
+      color: #67f9ff;
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.55);
+    }
+
+    .status {
+      margin-top: 2px;
+      font-size: 11px;
+      color: #7dd3fc;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .voice-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .voice-label {
+      font-size: 11px;
+      color: #79b8cb;
+      white-space: nowrap;
+    }
+
+    select.voice-select {
+      flex: 1;
+      min-width: 0;
+      background: #071118;
+      border: 1px solid #0e3a4a;
+      color: #d8fbff;
+      border-radius: 9px;
+      padding: 5px 8px;
+      font-size: 12px;
+      outline: none;
+    }
+
+    .pitch-btn {
+      background: #071720;
+      border: 1px solid #00c8dc;
+      color: #5ef2ff;
+      border-radius: 9px;
+      padding: 5px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .stage {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      position: relative;
+      border-radius: 12px;
+      border: 1px solid #0c2e3c;
+      background: radial-gradient(circle at 50% 45%, rgba(0, 240, 255, 0.09), #040810 75%);
+      overflow: hidden;
+    }
+
+    #canvas3d {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .transcript-box {
+      height: 66px;
+      min-height: 52px;
+      max-height: 74px;
+      flex-shrink: 0;
+      overflow-y: auto;
+      background: #071017;
+      border: 1px solid #0e3847;
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 12px;
+      line-height: 1.38;
+    }
+
+    .msg-user {
+      color: #67f9ff;
+      margin-bottom: 3px;
+    }
+
+    .msg-bot {
+      color: #dcf7ff;
+    }
+
+    /* 1. Kolom Ketik | 2. Mic Biasa | 3. Percakapan Real-Time */
+    .controls-3 {
+      flex-shrink: 0;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .type-group {
+      display: flex;
+      align-items: center;
+      background: #071017;
+      border: 1px solid #0f3b4b;
+      border-radius: 11px;
+      padding-left: 9px;
+      min-width: 0;
+      height: 42px;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      min-width: 0;
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: #e6fbff;
+      padding: 8px 6px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .send-btn {
+      height: 100%;
+      background: #092430;
+      border: none;
+      border-left: 1px solid #0f3b4b;
+      color: #00f0ff;
+      padding: 0 10px;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 0 10px 10px 0;
+      cursor: pointer;
+    }
+
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      border: 1px solid #0e4356;
+      background: #07151f;
+      color: #67f9ff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .icon-btn.realtime-btn {
+      border-color: #00c8dc;
+      background: #061d29;
+      color: #00f0ff;
+    }
+
+    .icon-btn.active {
+      background: #00e5ff;
+      border-color: #a5f8ff;
+      color: #031016;
+      box-shadow: 0 0 10px rgba(0, 229, 255, 0.55);
+    }
+
+    .icon-btn.realtime-btn.active {
+      background: #00f0ff;
+      border-color: #cffafe;
+      color: #031016;
+      box-shadow: 0 0 12px rgba(0, 240, 255, 0.7);
+    }
+  </style>
+</head>
+<body>
+  <div id="appRoot" class="app">
+    <div class="header">
+      <div class="top-meta">
+        <span id="fpsCounter" class="fps-badge">FPS: --</span>
+        <div class="brand">
+          <span class="brand-word">ROBOT</span>
+          <span class="brand-r-badge" aria-label="Logo R">R</span>
+        </div>
+        <span style="width: 48px;"></span>
+      </div>
+      <div id="statusText" class="status">Siap digunakan</div>
+    </div>
+
+    <div class="voice-bar">
+      <span class="voice-label">Suara:</span>
+      <select id="voiceSelect" class="voice-select" aria-label="Pilihan Suara">
+        <option value="">Suara Bawaan</option>
+      </select>
+      <button id="pitchBtn" class="pitch-btn" type="button" title="Ubah Pitch Suara">Nada: Cowok</button>
+    </div>
+
+    <div id="stage3d" class="stage">
+      <canvas id="canvas3d"></canvas>
+    </div>
+
+    <div id="transcriptBox" class="transcript-box">
+      <div class="msg-bot">Robot R siap. Ketik pesan, pakai mic biasa, atau tekan tombol real-time.</div>
+    </div>
+
+    <!-- 1. Kolom Ketik | 2. Mic Biasa | 3. Percakapan Real-Time -->
+    <div class="controls-3">
+      <div class="type-group">
+        <input id="textInput" type="text" placeholder="Ketik pesan..." autocomplete="off" />
+        <button id="sendBtn" class="send-btn" type="button">Kirim</button>
+      </div>
+
+      <button id="micBtn" class="icon-btn" type="button" title="Mic Biasa" aria-label="Mic Biasa">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="9" y="2" width="6" height="12" rx="3" />
+          <path d="M5 10v2a7 7 0 0 0 14 0v-2" />
+          <line x1="12" y1="19" x2="12" y2="22" />
+        </svg>
+      </button>
+
+      <button id="realtimeBtn" class="icon-btn realtime-btn" type="button" title="Percakapan Real-Time" aria-label="Percakapan Real-Time">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="4" y1="9" x2="4" y2="15" />
+          <line x1="8" y1="6" x2="8" y2="18" />
+          <line x1="12" y1="4" x2="12" y2="20" />
+          <line x1="16" y1="7" x2="16" y2="17" />
+          <line x1="20" y1="10" x2="20" y2="14" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+  <script>
+    const WORKER_URL = "https://robotr.eyzz1112.workers.dev";
+
+    const statusText = document.getElementById("statusText");
+    const fpsCounter = document.getElementById("fpsCounter");
+    const voiceSelect = document.getElementById("voiceSelect");
+    const pitchBtn = document.getElementById("pitchBtn");
+    const transcriptBox = document.getElementById("transcriptBox");
+    const textInput = document.getElementById("textInput");
+    const sendBtn = document.getElementById("sendBtn");
+    const micBtn = document.getElementById("micBtn");
+    const realtimeBtn = document.getElementById("realtimeBtn");
+    const stage3d = document.getElementById("stage3d");
+    const canvas3d = document.getElementById("canvas3d");
+
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let recognition = null;
+    let isRealtime = false;
+    let isRecognizing = false;
+    let robotMode = "idle"; // "idle" | "listening" | "speaking"
+    const chatHistory = [];
+
+    const pitchPresets = [
+      { label: "Nada: Cowok", pitch: 0.8, rate: 0.98 },
+      { label: "Nada: Robot", pitch: 0.65, rate: 1.02 },
+      { label: "Nada: Normal", pitch: 1.0, rate: 1.0 }
+    ];
+    let pitchIndex = 0;
+
+    function setStatus(text) {
+      statusText.textContent = text;
+    }
+
+    function setRobotMode(mode) {
+      robotMode = mode;
+    }
+
+    function appendMessage(sender, text) {
+      const div = document.createElement("div");
+      div.className = sender === "user" ? "msg-user" : "msg-bot";
+      div.textContent = (sender === "user" ? "Kamu: " : "Robot R: ") + text;
+      transcriptBox.appendChild(div);
+      transcriptBox.scrollTop = transcriptBox.scrollHeight;
+    }
+
+    function populateVoices() {
+      if (!("speechSynthesis" in window)) return;
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices || !voices.length) return;
+
+      const previousValue = voiceSelect.value;
+      voiceSelect.innerHTML = "";
+
+      const sortedVoices = [...voices].sort((a, b) => {
+        const aId = a.lang.toLowerCase().startsWith("id") ? 0 : 1;
+        const bId = b.lang.toLowerCase().startsWith("id") ? 0 : 1;
+        return aId - bId || a.name.localeCompare(b.name);
+      });
+
+      let autoSelectedIndex = 0;
+      sortedVoices.forEach((v, idx) => {
+        const opt = document.createElement("option");
+        opt.value = String(idx);
+        opt.textContent = `${v.name} (${v.lang})`;
+        voiceSelect.appendChild(opt);
+
+        const isMaleHint =
+          v.lang.toLowerCase().startsWith("id") &&
+          /male|cowok|pria|laki|putra/i.test(v.name) &&
+          !/female|cewek|wanita/i.test(v.name);
+        if (isMaleHint && autoSelectedIndex === 0) {
+          autoSelectedIndex = idx;
+        }
+      });
+
+      if (previousValue && Number(previousValue) < sortedVoices.length) {
+        voiceSelect.value = previousValue;
+      } else {
+        voiceSelect.value = String(autoSelectedIndex);
+      }
+
+      window._robotVoices = sortedVoices;
+    }
+
+    function getSelectedVoice() {
+      const list = window._robotVoices || window.speechSynthesis.getVoices() || [];
+      const idx = Number(voiceSelect.value);
+      if (!Number.isNaN(idx) && list[idx]) return list[idx];
+      return list.find(v => v.lang.toLowerCase().startsWith("id")) || list[0] || null;
+    }
+
+    function speak(text) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+
+      const utter = new SpeechSynthesisUtterance(text);
+      const chosenVoice = getSelectedVoice();
+      if (chosenVoice) {
+        utter.voice = chosenVoice;
+        utter.lang = chosenVoice.lang || "id-ID";
+      } else {
+        utter.lang = "id-ID";
+      }
+
+      const preset = pitchPresets[pitchIndex] || pitchPresets[0];
+      utter.pitch = preset.pitch;
+      utter.rate = preset.rate;
+
+      utter.onstart = () => {
+        setRobotMode("speaking");
+        setStatus("Robot R sedang berbicara...");
+      };
+      utter.onend = () => {
+        setRobotMode(isRealtime ? "listening" : "idle");
+        setStatus(isRealtime ? "Real-Time aktif (mendengarkan)" : "Siap digunakan");
+        if (isRealtime) startRecognition();
+      };
+      utter.onerror = () => {
+        setRobotMode(isRealtime ? "listening" : "idle");
+        setStatus(isRealtime ? "Real-Time aktif" : "Siap digunakan");
+        if (isRealtime) startRecognition();
+      };
+
+      window.speechSynthesis.speak(utter);
+    }
+
+    async function askRobot(prompt) {
+      if (!prompt.trim()) return;
+      const cleanPrompt = prompt.trim();
+      appendMessage("user", cleanPrompt);
+      setRobotMode("idle");
+      setStatus("Memproses respons...");
+
+      let reply = "";
+      if (WORKER_URL) {
+        try {
+          const res = await fetch(WORKER_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              prompt: cleanPrompt,
+              history: chatHistory.slice(-8)
+            })
+          });
+          const data = await res.json();
+          reply = data.reply || data.text || data.response || data.error || "Respons diterima.";
+        } catch (err) {
+          reply = "Gagal menghubungi server Worker.";
+        }
+      } else {
+        reply = `Kamu mengatakan: "${cleanPrompt}".`;
+      }
+
+      chatHistory.push({ role: "user", text: cleanPrompt });
+      chatHistory.push({ role: "model", text: reply });
+
+      appendMessage("bot", reply);
+      speak(reply);
+    }
+
+    function setupRecognition() {
+      if (!SpeechRecognition) {
+        setStatus("Browser ini tidak mendukung Web Speech API");
+        return null;
+      }
+      const rec = new SpeechRecognition();
+      rec.lang = "id-ID";
+      rec.interimResults = false;
+      rec.continuous = false;
+
+      rec.onstart = () => {
+        isRecognizing = true;
+        setRobotMode("listening");
+        if (!isRealtime) micBtn.classList.add("active");
+        setStatus(isRealtime ? "Real-Time: mendengarkan..." : "Mic biasa: mendengarkan...");
+      };
+
+      rec.onresult = (event) => {
+        const transcript = event.results[0][0].transcript;
+        stopRecognition();
+        askRobot(transcript);
+      };
+
+      rec.onerror = (event) => {
+        isRecognizing = false;
+        setRobotMode("idle");
+        micBtn.classList.remove("active");
+        if (event.error !== "no-speech" && event.error !== "aborted") {
+          setStatus("Error mic: " + event.error);
+        }
+      };
+
+      rec.onend = () => {
+        isRecognizing = false;
+        micBtn.classList.remove("active");
+        if (isRealtime && !window.speechSynthesis.speaking) {
+          setRobotMode("listening");
+          setTimeout(() => {
+            if (isRealtime && !isRecognizing && !window.speechSynthesis.speaking) {
+              startRecognition();
+            }
+          }, 250);
+        } else if (!isRealtime) {
+          setRobotMode("idle");
+          setStatus("Siap digunakan");
+        }
+      };
+
+      return rec;
+    }
+
+    function startRecognition() {
+      if (!recognition) recognition = setupRecognition();
+      if (!recognition || isRecognizing) return;
+      try {
+        recognition.start();
+      } catch (_) {}
+    }
+
+    function stopRecognition() {
+      if (recognition && isRecognizing) {
+        try {
+          recognition.stop();
+        } catch (_) {}
+      }
+      isRecognizing = false;
+      micBtn.classList.remove("active");
+    }
+
+    pitchBtn.addEventListener("click", () => {
+      pitchIndex = (pitchIndex + 1) % pitchPresets.length;
+      pitchBtn.textContent = pitchPresets[pitchIndex].label;
+      setStatus(`Diubah ke ${pitchPresets[pitchIndex].label}`);
+    });
+
+    if ("speechSynthesis" in window) {
+      populateVoices();
+      window.speechSynthesis.onvoiceschanged = populateVoices;
+    }
+
+    sendBtn.addEventListener("click", () => {
+      const val = textInput.value;
+      textInput.value = "";
+      askRobot(val);
+    });
+
+    textInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        const val = textInput.value;
+        textInput.value = "";
+        askRobot(val);
+      }
+    });
+
+    micBtn.addEventListener("click", () => {
+      isRealtime = false;
+      realtimeBtn.classList.remove("active");
+      if (isRecognizing) {
+        stopRecognition();
+        setRobotMode("idle");
+        setStatus("Siap digunakan");
+      } else {
+        startRecognition();
+      }
+    });
+
+    realtimeBtn.addEventListener("click", () => {
+      isRealtime = !isRealtime;
+      if (isRealtime) {
+        realtimeBtn.classList.add("active");
+        startRecognition();
+      } else {
+        realtimeBtn.classList.remove("active");
+        stopRecognition();
+        window.speechSynthesis.cancel();
+        setRobotMode("idle");
+        setStatus("Siap digunakan");
+      }
+    });
+
+    // === 3D ROBOT R (THREE.JS) + REAL-TIME FPS ===
+    (function init3DRobot() {
+      if (!window.THREE) {
+        fpsCounter.textContent = "FPS: 3D OFFLINE";
+        return;
+      }
+
+      const renderer = new THREE.WebGLRenderer({
+        canvas: canvas3d,
+        antialias: true,
+        alpha: true,
+        powerPreference: "high-performance"
+      });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.15;
+
+      const scene = new THREE.Scene();
+
+      const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
+      camera.position.set(0, 1.45, 4.4);
+      camera.lookAt(0, 1.25, 0);
+
+      // Pencahayaan 3D
+      const ambient = new THREE.AmbientLight(0x164e63, 1.2);
+      scene.add(ambient);
+
+      const keyLight = new THREE.DirectionalLight(0x00f0ff, 2.2);
+      keyLight.position.set(2.5, 4, 3.5);
+      scene.add(keyLight);
+
+      const rimLight = new THREE.PointLight(0x22d3ee, 2.6, 8);
+      rimLight.position.set(-2.4, 2.2, -1.8);
+      scene.add(rimLight);
+
+      const frontGlow = new THREE.PointLight(0x00e5ff, 1.6, 6);
+      frontGlow.position.set(0, 1.5, 2.2);
+      scene.add(frontGlow);
+
+      // Material logam hitam & neon cyan
+      const darkArmorMat = new THREE.MeshStandardMaterial({
+        color: 0x0b1722,
+        metalness: 0.78,
+        roughness: 0.28
+      });
+
+      const darkJointMat = new THREE.MeshStandardMaterial({
+        color: 0x132636,
+        metalness: 0.85,
+        roughness: 0.35
+      });
+
+      const cyanTrimMat = new THREE.MeshStandardMaterial({
+        color: 0x00e5ff,
+        emissive: 0x00b8d4,
+        emissiveIntensity: 0.9,
+        metalness: 0.4,
+        roughness: 0.2
+      });
+
+      const visorMat = new THREE.MeshStandardMaterial({
+        color: 0x03080d,
+        metalness: 0.9,
+        roughness: 0.12
+      });
+
+      const glowEyeMat = new THREE.MeshBasicMaterial({ color: 0x67f9ff });
+      const glowMouthMat = new THREE.MeshBasicMaterial({ color: 0x00f0ff });
+
+      // Platform berdiri di bawah
+      const pedestalGroup = new THREE.Group();
+      const baseDisc = new THREE.Mesh(
+        new THREE.CylinderGeometry(1.15, 1.28, 0.12, 36),
+        darkArmorMat
+      );
+      baseDisc.position.y = -0.06;
+      pedestalGroup.add(baseDisc);
+
+      const ringMesh = new THREE.Mesh(
+        new THREE.TorusGeometry(1.12, 0.022, 12, 48),
+        cyanTrimMat
+      );
+      ringMesh.rotation.x = Math.PI / 2;
+      ringMesh.position.y = 0.01;
+      pedestalGroup.add(ringMesh);
+      scene.add(pedestalGroup);
+
+      // Grup utama robot
+      const robotGroup = new THREE.Group();
+      scene.add(robotGroup);
+
+      // Kaki Kiri & Kanan
+      function createLeg(xPos) {
+        const leg = new THREE.Group();
+        leg.position.set(xPos, 0.78, 0);
+
+        const thigh = new THREE.Mesh(
+          new THREE.BoxGeometry(0.28, 0.42, 0.3),
+          darkArmorMat
+        );
+        thigh.position.y = -0.18;
+        leg.add(thigh);
+
+        const knee = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.11, 0.11, 0.32, 16),
+          darkJointMat
+        );
+        knee.rotation.z = Math.PI / 2;
+        knee.position.y = -0.4;
+        leg.add(knee);
+
+        const shin = new THREE.Mesh(
+          new THREE.BoxGeometry(0.25, 0.42, 0.28),
+          darkArmorMat
+        );
+        shin.position.y = -0.6;
+        leg.add(shin);
+
+        const shinStrip = new THREE.Mesh(
+          new THREE.BoxGeometry(0.04, 0.28, 0.3),
+          cyanTrimMat
+        );
+        shinStrip.position.set(0, -0.6, 0.01);
+        leg.add(shinStrip);
+
+        const foot = new THREE.Mesh(
+          new THREE.BoxGeometry(0.32, 0.12, 0.46),
+          darkJointMat
+        );
+        foot.position.set(0, -0.74, 0.07);
+        leg.add(foot);
+
+        return leg;
+      }
+
+      const leftLeg = createLeg(-0.24);
+      const rightLeg = createLeg(0.24);
+      robotGroup.add(leftLeg, rightLeg);
+
+      // Pinggul & Torso 3D
+      const pelvis = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.34, 0.28, 0.18, 16),
+        darkJointMat
+      );
+      pelvis.position.y = 0.86;
+      robotGroup.add(pelvis);
+
+      const torsoGroup = new THREE.Group();
+      torsoGroup.position.y = 0.95;
+      robotGroup.add(torsoGroup);
+
+      const chestArmor = new THREE.Mesh(
+        new THREE.BoxGeometry(0.84, 0.74, 0.46),
+        darkArmorMat
+      );
+      chestArmor.position.y = 0.37;
+      torsoGroup.add(chestArmor);
+
+      // Pelat dada & emblem R 3D
+      const chestCoreRing = new THREE.Mesh(
+        new THREE.TorusGeometry(0.18, 0.025, 14, 32),
+        cyanTrimMat
+      );
+      chestCoreRing.position.set(0, 0.44, 0.24);
+      torsoGroup.add(chestCoreRing);
+
+      // Tekstur kanvas "R" untuk badge dada 3D
+      const rCanvas = document.createElement("canvas");
+      rCanvas.width = 128;
+      rCanvas.height = 128;
+      const rCtx = rCanvas.getContext("2d");
+      rCtx.fillStyle = "#040d14";
+      rCtx.fillRect(0, 0, 128, 128);
+      rCtx.fillStyle = "#67f9ff";
+      rCtx.font = "900 78px sans-serif";
+      rCtx.textAlign = "center";
+      rCtx.textBaseline = "middle";
+      rCtx.fillText("R", 64, 68);
+      const rTex = new THREE.CanvasTexture(rCanvas);
+      const rBadgeMesh = new THREE.Mesh(
+        new THREE.CircleGeometry(0.155, 28),
+        new THREE.MeshBasicMaterial({ map: rTex })
+      );
+      rBadgeMesh.position.set(0, 0.44, 0.242);
+      torsoGroup.add(rBadgeMesh);
+
+      // Bahu & Lengan Kiri/Kanan
+      function createArm(side) {
+        const arm = new THREE.Group();
+        arm.position.set(side * 0.54, 0.64, 0);
+
+        const shoulder = new THREE.Mesh(
+          new THREE.SphereGeometry(0.16, 18, 16),
+          darkJointMat
+        );
+        arm.add(shoulder);
+
+        const shoulderCap = new THREE.Mesh(
+          new THREE.BoxGeometry(0.24, 0.14, 0.3),
+          cyanTrimMat
+        );
+        shoulderCap.position.set(side * 0.03, 0.08, 0);
+        shoulderCap.rotation.z = -side * 0.25;
+        arm.add(shoulderCap);
+
+        const upperArm = new THREE.Mesh(
+          new THREE.BoxGeometry(0.18, 0.34, 0.18),
+          darkArmorMat
+        );
+        upperArm.position.y = -0.22;
+        arm.add(upperArm);
+
+        const forearm = new THREE.Mesh(
+          new THREE.BoxGeometry(0.2, 0.32, 0.2),
+          darkJointMat
+        );
+        forearm.position.y = -0.54;
+        arm.add(forearm);
+
+        const hand = new THREE.Mesh(
+          new THREE.BoxGeometry(0.16, 0.14, 0.16),
+          cyanTrimMat
+        );
+        hand.position.y = -0.75;
+        arm.add(hand);
+
+        return arm;
+      }
+
+      const leftArm = createArm(-1);
+      const rightArm = createArm(1);
+      torsoGroup.add(leftArm, rightArm);
+
+      // Kepala 3D
+      const headGroup = new THREE.Group();
+      headGroup.position.set(0, 0.82, 0);
+      torsoGroup.add(headGroup);
+
+      const neck = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.12, 0.14, 0.14, 16),
+        darkJointMat
+      );
+      neck.position.y = 0.04;
+      headGroup.add(neck);
+
+      const helmet = new THREE.Mesh(
+        new THREE.BoxGeometry(0.62, 0.52, 0.56),
+        darkArmorMat
+      );
+      helmet.position.y = 0.34;
+      headGroup.add(helmet);
+
+      const visor = new THREE.Mesh(
+        new THREE.BoxGeometry(0.54, 0.22, 0.06),
+        visorMat
+      );
+      visor.position.set(0, 0.38, 0.27);
+      headGroup.add(visor);
+
+      const leftEye = new THREE.Mesh(
+        new THREE.BoxGeometry(0.11, 0.07, 0.03),
+        glowEyeMat
+      );
+      leftEye.position.set(-0.14, 0.38, 0.302);
+      headGroup.add(leftEye);
+
+      const rightEye = new THREE.Mesh(
+        new THREE.BoxGeometry(0.11, 0.07, 0.03),
+        glowEyeMat
+      );
+      rightEye.position.set(0.14, 0.38, 0.302);
+      headGroup.add(rightEye);
+
+      const mouthMesh = new THREE.Mesh(
+        new THREE.BoxGeometry(0.24, 0.04, 0.03),
+        glowMouthMat
+      );
+      mouthMesh.position.set(0, 0.2, 0.285);
+      headGroup.add(mouthMesh);
+
+      // Ear pods & antena
+      const earL = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.08, 16), darkJointMat);
+      earL.rotation.z = Math.PI / 2;
+      earL.position.set(-0.34, 0.35, 0);
+      headGroup.add(earL);
+
+      const earR = earL.clone();
+      earR.position.set(0.34, 0.35, 0);
+      headGroup.add(earR);
+
+      const antenna = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.015, 0.015, 0.24, 10),
+        cyanTrimMat
+      );
+      antenna.position.set(0, 0.72, 0);
+      headGroup.add(antenna);
+
+      const antennaTip = new THREE.Mesh(
+        new THREE.SphereGeometry(0.045, 12, 12),
+        glowEyeMat
+      );
+      antennaTip.position.set(0, 0.85, 0);
+      headGroup.add(antennaTip);
+
+      function resizeRenderer() {
+        const w = stage3d.clientWidth || 320;
+        const h = stage3d.clientHeight || 220;
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h, false);
+      }
+
+      resizeRenderer();
+      window.addEventListener("resize", resizeRenderer);
+
+      // Penghitung FPS real-time
+      let frames = 0;
+      let lastFpsTime = performance.now();
+      let blinkTimer = 0;
+
+      function animate(now) {
+        requestAnimationFrame(animate);
+
+        frames++;
+        if (now - lastFpsTime >= 500) {
+          const fps = Math.round((frames * 1000) / (now - lastFpsTime));
+          fpsCounter.textContent = `FPS: ${fps}`;
+          frames = 0;
+          lastFpsTime = now;
+        }
+
+        const t = now * 0.001;
+
+        // Gerakan berdiri & napas halus
+        const breath = Math.sin(t * 2.2) * 0.02;
+        robotGroup.position.y = breath;
+        robotGroup.rotation.y = Math.sin(t * 0.7) * 0.18;
+
+        // Kedipan mata berkala
+        blinkTimer += 0.016;
+        if (blinkTimer > 4.2) {
+          const blinkPhase = (blinkTimer - 4.2) / 0.16;
+          if (blinkPhase <= 1) {
+            const scaleY = Math.max(0.08, Math.abs(Math.cos(blinkPhase * Math.PI)));
+            leftEye.scale.y = scaleY;
+            rightEye.scale.y = scaleY;
+          } else {
+            leftEye.scale.y = 1;
+            rightEye.scale.y = 1;
+            blinkTimer = 0;
+          }
+        }
+
+        // Respon visual saat mendengarkan atau berbicara
+        if (robotMode === "speaking") {
+          const talkPulse = 0.6 + Math.abs(Math.sin(t * 16)) * 1.4;
+          mouthMesh.scale.y = talkPulse;
+          mouthMesh.scale.x = 0.9 + Math.abs(Math.cos(t * 12)) * 0.35;
+          torsoGroup.rotation.x = Math.sin(t * 8) * 0.04;
+          headGroup.rotation.y = Math.sin(t * 5) * 0.14;
+          leftArm.rotation.x = Math.sin(t * 6) * 0.14;
+          rightArm.rotation.x = -Math.sin(t * 6) * 0.14;
+        } else if (robotMode === "listening") {
+          mouthMesh.scale.y = 1;
+          mouthMesh.scale.x = 1;
+          headGroup.rotation.z = 0.09 + Math.sin(t * 4) * 0.03;
+          headGroup.rotation.y = Math.sin(t * 2.5) * 0.12;
+          leftArm.rotation.x = 0.04;
+          rightArm.rotation.x = 0.04;
+        } else {
+          mouthMesh.scale.y = 1;
+          mouthMesh.scale.x = 1;
+          headGroup.rotation.z = 0;
+          headGroup.rotation.y = Math.sin(t * 1.1) * 0.1;
+          torsoGroup.rotation.x = 0;
+          leftArm.rotation.x = Math.sin(t * 1.6) * 0.04;
+          rightArm.rotation.x = -Math.sin(t * 1.6) * 0.04;
+        }
+
+        renderer.render(scene, camera);
+      }
+
+      requestAnimationFrame(animate);
+    })();
+  </script>
+</body>
+</html>
