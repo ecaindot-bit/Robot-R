@@ -342,8 +342,8 @@
     let isRealtime = false;
     let isRecognizing = false;
     let isBotSpeaking = false;
+    let audioWarmupDone = false;
     let robotMode = "idle"; // "idle" | "listening" | "speaking"
-    let audioFilterStream = null;
     let speechEndTimer = null;
     const chatHistory = [];
 
@@ -370,12 +370,15 @@
       transcriptBox.scrollTop = transcriptBox.scrollHeight;
     }
 
-    // Aktifkan peredam gema & bising pada mikrofon agar suara speaker tidak mudah masuk
+    // Pancing izin & filter gema sekali saja, lalu langsung stop track agar tidak mengunci mic
     async function ensureAudioSuppression() {
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
-      if (audioFilterStream) return;
+      if (audioWarmupDone) return;
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        audioWarmupDone = true;
+        return;
+      }
       try {
-        audioFilterStream = await navigator.mediaDevices.getUserMedia({
+        const tempStream = await navigator.mediaDevices.getUserMedia({
           audio: {
             echoCancellation: { ideal: true },
             noiseSuppression: { ideal: true },
@@ -383,9 +386,9 @@
           },
           video: false
         });
-      } catch (_) {
-        // Tetap lanjutkan jika browser memakai jalur izin mic bawaan SpeechRecognition
-      }
+        tempStream.getTracks().forEach(track => track.stop());
+      } catch (_) {}
+      audioWarmupDone = true;
     }
 
     function isLimitError(rawText, statusCode) {
@@ -415,7 +418,6 @@
           : "Respons diterima.";
       }
 
-      // Hindari bocornya URL atau detail teknis mentah jika terjadi error
       const cleanStr = String(candidate).trim();
       if (/https?:\/\//i.test(cleanStr) && /key|api|quota|limit|error/i.test(cleanStr)) {
         return isLimitError(cleanStr, statusCode)
@@ -472,20 +474,25 @@
       return list.find(v => v.lang.toLowerCase().startsWith("id")) || list[0] || null;
     }
 
-    function scheduleRealtimeListen(delayMs = 550) {
+    function scheduleRealtimeListen(delayMs = 750) {
       clearTimeout(speechEndTimer);
       if (!isRealtime || isBotSpeaking) return;
       speechEndTimer = setTimeout(() => {
-        if (isRealtime && !isBotSpeaking && !isRecognizing && !window.speechSynthesis.speaking) {
+        if (!window.speechSynthesis.speaking) {
+          isBotSpeaking = false;
+        }
+        if (isRealtime && !isBotSpeaking && !isRecognizing) {
           startRecognition();
         }
       }, delayMs);
     }
 
     function speak(text) {
-      if (!("speechSynthesis" in window)) return;
+      if (!("speechSynthesis" in window)) {
+        if (isRealtime) scheduleRealtimeListen(500);
+        return;
+      }
 
-      // Matikan mic saat robot berbicara agar suara speaker tidak ditangkap kembali
       isBotSpeaking = true;
       clearTimeout(speechEndTimer);
       stopRecognition();
@@ -504,6 +511,18 @@
       utter.pitch = preset.pitch;
       utter.rate = preset.rate;
 
+      let finished = false;
+      const finishSpeaking = () => {
+        if (finished) return;
+        finished = true;
+        isBotSpeaking = false;
+        setRobotMode(isRealtime ? "listening" : "idle");
+        setStatus(isRealtime ? "Real-Time aktif (mendengarkan)" : "Siap digunakan");
+        if (isRealtime) {
+          scheduleRealtimeListen(800);
+        }
+      };
+
       utter.onstart = () => {
         isBotSpeaking = true;
         stopRecognition();
@@ -511,23 +530,8 @@
         setStatus("Robot R sedang berbicara...");
       };
 
-      utter.onend = () => {
-        isBotSpeaking = false;
-        setRobotMode(isRealtime ? "listening" : "idle");
-        setStatus(isRealtime ? "Real-Time aktif (mendengarkan)" : "Siap digunakan");
-        if (isRealtime) {
-          scheduleRealtimeListen(600);
-        }
-      };
-
-      utter.onerror = () => {
-        isBotSpeaking = false;
-        setRobotMode(isRealtime ? "listening" : "idle");
-        setStatus(isRealtime ? "Real-Time aktif" : "Siap digunakan");
-        if (isRealtime) {
-          scheduleRealtimeListen(600);
-        }
-      };
+      utter.onend = finishSpeaking;
+      utter.onerror = finishSpeaking;
 
       window.speechSynthesis.speak(utter);
     }
@@ -628,7 +632,7 @@
         }
         if (isRealtime) {
           setRobotMode("listening");
-          scheduleRealtimeListen(450);
+          scheduleRealtimeListen(600);
         } else {
           setRobotMode("idle");
           setStatus("Siap digunakan");
@@ -639,20 +643,35 @@
     }
 
     async function startRecognition() {
-      if (isBotSpeaking || window.speechSynthesis.speaking) return;
+      if (!window.speechSynthesis.speaking) {
+        isBotSpeaking = false;
+      }
+      if (isBotSpeaking) return;
+
       await ensureAudioSuppression();
-      if (!recognition) recognition = setupRecognition();
-      if (!recognition || isRecognizing) return;
+
+      // Buat instance baru tiap mulai agar tidak nyangkut di browser mobile
+      stopRecognition();
+      recognition = setupRecognition();
+      if (!recognition) return;
+
       try {
         recognition.start();
-      } catch (_) {}
+      } catch (_) {
+        isRecognizing = false;
+      }
     }
 
     function stopRecognition() {
       if (recognition) {
         try {
+          recognition.onstart = null;
+          recognition.onresult = null;
+          recognition.onerror = null;
+          recognition.onend = null;
           recognition.stop();
         } catch (_) {}
+        recognition = null;
       }
       isRecognizing = false;
       micBtn.classList.remove("active");
