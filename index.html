@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ROBOT R</title>
+  <title>ROBOT R — Laboratorium</title>
   <style>
     * {
       box-sizing: border-box;
@@ -15,24 +15,24 @@
       height: 100dvh;
       width: 100%;
       overflow: hidden;
-      background: #03060b;
+      background: #030711;
       color: #e6fbff;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
     .app {
       height: 100%;
-      max-width: 440px;
+      max-width: 450px;
       margin: 0 auto;
-      padding: 8px 12px;
+      padding: 8px 11px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 6px;
+      gap: 5px;
       overflow: hidden;
       background:
-        radial-gradient(circle at 50% 35%, rgba(0, 240, 255, 0.1), transparent 62%),
-        linear-gradient(180deg, #040811 0%, #03060b 100%);
+        radial-gradient(circle at 50% 36%, rgba(0, 229, 255, 0.14), transparent 65%),
+        linear-gradient(180deg, #050b18 0%, #030711 100%);
     }
 
     .header {
@@ -40,7 +40,6 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      position: relative;
     }
 
     .top-meta {
@@ -49,11 +48,11 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 2px;
+      margin-bottom: 1px;
     }
 
     .fps-badge {
-      background: #06151f;
+      background: #061824;
       border: 1px solid #00c8dc;
       color: #00f0ff;
       border-radius: 7px;
@@ -65,6 +64,18 @@
       box-shadow: 0 0 8px rgba(0, 240, 255, 0.25);
     }
 
+    .lab-tag {
+      background: #071928;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #7dd3fc;
+      border-radius: 7px;
+      padding: 2px 7px;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+    }
+
     .brand {
       display: inline-flex;
       align-items: center;
@@ -73,7 +84,7 @@
     }
 
     .brand-word {
-      font-size: 21px;
+      font-size: 20px;
       font-weight: 800;
       letter-spacing: 2.5px;
       color: #00f0ff;
@@ -81,10 +92,10 @@
     }
 
     .brand-r-badge {
-      width: 27px;
-      height: 27px;
+      width: 26px;
+      height: 26px;
       border-radius: 8px;
-      background: #06131a;
+      background: #061520;
       border: 2px solid #00e5ff;
       display: inline-flex;
       align-items: center;
@@ -121,21 +132,21 @@
     select.voice-select {
       flex: 1;
       min-width: 0;
-      background: #071118;
+      background: #07121c;
       border: 1px solid #0e3a4a;
       color: #d8fbff;
       border-radius: 9px;
-      padding: 5px 8px;
-      font-size: 12px;
+      padding: 4px 8px;
+      font-size: 11px;
       outline: none;
     }
 
     .pitch-btn {
-      background: #071720;
+      background: #071824;
       border: 1px solid #00c8dc;
       color: #5ef2ff;
       border-radius: 9px;
-      padding: 5px 8px;
+      padding: 4px 8px;
       font-size: 11px;
       font-weight: 700;
       white-space: nowrap;
@@ -148,8 +159,8 @@
       width: 100%;
       position: relative;
       border-radius: 12px;
-      border: 1px solid #0c2e3c;
-      background: radial-gradient(circle at 50% 45%, rgba(0, 240, 255, 0.09), #040810 75%);
+      border: 1px solid #103a4d;
+      background: radial-gradient(circle at 50% 42%, rgba(0, 229, 255, 0.14), #040914 78%);
       overflow: hidden;
     }
 
@@ -159,18 +170,51 @@
       display: block;
     }
 
+    /* Baris Tombol Reaksi Pose Robot */
+    .pose-bar {
+      flex-shrink: 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+    }
+
+    .pose-btn {
+      background: #071622;
+      border: 1px solid #0f4256;
+      color: #9beeff;
+      border-radius: 9px;
+      padding: 5px 4px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .pose-btn:hover {
+      border-color: #00e5ff;
+      color: #e6fbff;
+    }
+
+    .pose-btn.active {
+      background: #00e5ff;
+      border-color: #cffafe;
+      color: #031018;
+      box-shadow: 0 0 10px rgba(0, 229, 255, 0.55);
+    }
+
     .transcript-box {
-      height: 66px;
-      min-height: 52px;
-      max-height: 74px;
+      height: 60px;
+      min-height: 48px;
+      max-height: 68px;
       flex-shrink: 0;
       overflow-y: auto;
-      background: #071017;
+      background: #07111a;
       border: 1px solid #0e3847;
       border-radius: 10px;
-      padding: 7px 10px;
+      padding: 6px 9px;
       font-size: 12px;
-      line-height: 1.38;
+      line-height: 1.35;
     }
 
     .msg-user {
@@ -195,12 +239,12 @@
     .type-group {
       display: flex;
       align-items: center;
-      background: #071017;
+      background: #07111a;
       border: 1px solid #0f3b4b;
       border-radius: 11px;
       padding-left: 9px;
       min-width: 0;
-      height: 42px;
+      height: 40px;
     }
 
     input[type="text"] {
@@ -210,7 +254,7 @@
       background: transparent;
       border: none;
       color: #e6fbff;
-      padding: 8px 6px;
+      padding: 7px 6px;
       font-size: 13px;
       outline: none;
     }
@@ -229,8 +273,8 @@
     }
 
     .icon-btn {
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
       border-radius: 11px;
       border: 1px solid #0e4356;
       background: #07151f;
@@ -272,9 +316,9 @@
           <span class="brand-word">ROBOT</span>
           <span class="brand-r-badge" aria-label="Logo R">R</span>
         </div>
-        <span style="width: 48px;"></span>
+        <span class="lab-tag">LAB R</span>
       </div>
-      <div id="statusText" class="status">Siap digunakan</div>
+      <div id="statusText" class="status">Memuat laboratorium Robot R...</div>
     </div>
 
     <div class="voice-bar">
@@ -289,8 +333,16 @@
       <canvas id="canvas3d"></canvas>
     </div>
 
+    <!-- Tombol Pose Reaksi Robot -->
+    <div class="pose-bar" aria-label="Tombol Pose Robot">
+      <button class="pose-btn" data-pose="jempol" type="button">👍 Jempol</button>
+      <button class="pose-btn" data-pose="berjalan" type="button">🚶 Berjalan</button>
+      <button class="pose-btn" data-pose="hormat" type="button">🫡 Hormat</button>
+      <button class="pose-btn" data-pose="dadah" type="button">👋 Dadah</button>
+    </div>
+
     <div id="transcriptBox" class="transcript-box">
-      <div class="msg-bot">Robot R siap. Ketik pesan, pakai mic biasa, atau tekan tombol real-time.</div>
+      <div class="msg-bot">Selamat datang di laboratorium robot R ciptaan Reza.</div>
     </div>
 
     <!-- 1. Kolom Ketik | 2. Mic Biasa | 3. Percakapan Real-Time -->
@@ -301,7 +353,7 @@
       </div>
 
       <button id="micBtn" class="icon-btn" type="button" title="Mic Biasa" aria-label="Mic Biasa">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <rect x="9" y="2" width="6" height="12" rx="3" />
           <path d="M5 10v2a7 7 0 0 0 14 0v-2" />
           <line x1="12" y1="19" x2="12" y2="22" />
@@ -309,7 +361,7 @@
       </button>
 
       <button id="realtimeBtn" class="icon-btn realtime-btn" type="button" title="Percakapan Real-Time" aria-label="Percakapan Real-Time">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <line x1="4" y1="9" x2="4" y2="15" />
           <line x1="8" y1="6" x2="8" y2="18" />
           <line x1="12" y1="4" x2="12" y2="20" />
@@ -323,6 +375,7 @@
   <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
   <script>
     const WORKER_URL = "https://robotr.eyzz1112.workers.dev";
+    const WELCOME_MESSAGE = "Selamat datang di laboratorium robot R ciptaan Reza.";
     const DAILY_LIMIT_MESSAGE = "Limit harian tercapai.";
 
     const statusText = document.getElementById("statusText");
@@ -336,6 +389,7 @@
     const realtimeBtn = document.getElementById("realtimeBtn");
     const stage3d = document.getElementById("stage3d");
     const canvas3d = document.getElementById("canvas3d");
+    const poseButtons = Array.from(document.querySelectorAll(".pose-btn"));
 
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     let recognition = null;
@@ -344,7 +398,10 @@
     let isBotSpeaking = false;
     let heardAudioSignal = false;
     let robotMode = "idle"; // "idle" | "listening" | "speaking"
+    let activePose = "netral"; // "netral" | "jempol" | "berjalan" | "hormat" | "dadah"
+    let poseResetTimer = null;
     let speechEndTimer = null;
+    let welcomeSpoken = false;
     const chatHistory = [];
 
     const pitchPresets = [
@@ -361,6 +418,46 @@
     function setRobotMode(mode) {
       robotMode = mode;
     }
+
+    function highlightPoseButton(pose) {
+      poseButtons.forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.pose === pose);
+      });
+    }
+
+    function triggerPose(pose, durationMs = 4800) {
+      const valid = ["jempol", "berjalan", "hormat", "dadah"];
+      activePose = valid.includes(pose) ? pose : "netral";
+      highlightPoseButton(activePose);
+      clearTimeout(poseResetTimer);
+
+      if (activePose !== "netral") {
+        setStatus(`Pose Robot R: ${activePose}`);
+        poseResetTimer = setTimeout(() => {
+          activePose = "netral";
+          highlightPoseButton("netral");
+          if (!isBotSpeaking && !isRecognizing) {
+            setStatus(isRealtime ? "Real-Time aktif" : "Siap di laboratorium");
+          }
+        }, durationMs);
+      }
+    }
+
+    poseButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const chosen = btn.dataset.pose;
+        triggerPose(chosen, 5200);
+        const posePhrases = {
+          jempol: "Mantap, jempol dari Robot R!",
+          berjalan: "Siap, Robot R mulai berjalan di laboratorium.",
+          hormat: "Hormat siap laksanakan!",
+          dadah: "Dadah, sampai jumpa lagi!"
+        };
+        const line = posePhrases[chosen] || `Pose ${chosen} aktif.`;
+        appendMessage("bot", line);
+        speak(line);
+      });
+    });
 
     function appendMessage(sender, text) {
       const div = document.createElement("div");
@@ -444,6 +541,11 @@
       }
 
       window._robotVoices = sortedVoices;
+
+      if (!welcomeSpoken) {
+        welcomeSpoken = true;
+        speak(WELCOME_MESSAGE);
+      }
     }
 
     function getSelectedVoice() {
@@ -496,7 +598,7 @@
         finished = true;
         isBotSpeaking = false;
         setRobotMode(isRealtime ? "listening" : "idle");
-        setStatus(isRealtime ? "Real-Time aktif (jeda suara...)" : "Siap digunakan");
+        setStatus(isRealtime ? "Real-Time aktif (jeda suara...)" : "Siap di laboratorium");
         if (isRealtime) {
           scheduleRealtimeListen(1250);
         }
@@ -523,6 +625,8 @@
       setStatus("Memproses respons...");
 
       let reply = "";
+      let pose = "netral";
+
       if (WORKER_URL) {
         try {
           const res = await fetch(WORKER_URL, {
@@ -546,6 +650,9 @@
           }
 
           reply = sanitizeReply(data, res.status);
+          if (data && typeof data.pose === "string") {
+            pose = data.pose.toLowerCase();
+          }
         } catch (err) {
           reply = isLimitError(err && err.message, 0)
             ? DAILY_LIMIT_MESSAGE
@@ -558,6 +665,10 @@
       if (reply !== DAILY_LIMIT_MESSAGE) {
         chatHistory.push({ role: "user", text: cleanPrompt });
         chatHistory.push({ role: "model", text: reply });
+      }
+
+      if (pose && pose !== "netral") {
+        triggerPose(pose, 4800);
       }
 
       appendMessage("bot", reply);
@@ -658,7 +769,6 @@
       return rec;
     }
 
-    // Harus sinkron langsung saat diklik agar tidak diblokir browser mobile
     function startRecognition() {
       if (!window.speechSynthesis.speaking) {
         isBotSpeaking = false;
@@ -704,6 +814,12 @@
     if ("speechSynthesis" in window) {
       populateVoices();
       window.speechSynthesis.onvoiceschanged = populateVoices;
+      setTimeout(() => {
+        if (!welcomeSpoken) {
+          welcomeSpoken = true;
+          speak(WELCOME_MESSAGE);
+        }
+      }, 450);
     }
 
     sendBtn.addEventListener("click", () => {
@@ -727,7 +843,7 @@
       if (isRecognizing) {
         stopRecognition();
         setRobotMode("idle");
-        setStatus("Siap digunakan");
+        setStatus("Siap di laboratorium");
       } else {
         startRecognition();
       }
@@ -745,11 +861,11 @@
         isBotSpeaking = false;
         window.speechSynthesis.cancel();
         setRobotMode("idle");
-        setStatus("Siap digunakan");
+        setStatus("Siap di laboratorium");
       }
     });
 
-    // === 3D ROBOT R (THREE.JS) + REAL-TIME FPS ===
+    // === 3D ROBOT R REALISTIS BERJARI + LABORATORIUM ROBOTIKA + REAL-TIME FPS ===
     (function init3DRobot() {
       if (!window.THREE) {
         fpsCounter.textContent = "FPS: 3D OFFLINE";
@@ -763,295 +879,642 @@
         powerPreference: "high-performance"
       });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.15;
+      renderer.toneMappingExposure = 1.2;
 
       const scene = new THREE.Scene();
+      scene.fog = new THREE.FogExp2(0x050d1c, 0.045);
 
-      const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
-      camera.position.set(0, 1.45, 4.4);
-      camera.lookAt(0, 1.25, 0);
+      const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
+      camera.position.set(0.18, 1.44, 4.45);
+      camera.lookAt(0, 1.24, 0);
 
-      // Pencahayaan 3D
-      const ambient = new THREE.AmbientLight(0x164e63, 1.2);
-      scene.add(ambient);
+      // Pencahayaan Laboratorium Bertingkat
+      const hemiLight = new THREE.HemisphereLight(0x93c5fd, 0x091326, 1.15);
+      scene.add(hemiLight);
 
-      const keyLight = new THREE.DirectionalLight(0x00f0ff, 2.2);
-      keyLight.position.set(2.5, 4, 3.5);
+      const keyLight = new THREE.DirectionalLight(0xe0f2fe, 2.35);
+      keyLight.position.set(2.8, 4.8, 3.8);
+      keyLight.castShadow = true;
+      keyLight.shadow.mapSize.set(1024, 1024);
+      keyLight.shadow.camera.near = 0.5;
+      keyLight.shadow.camera.far = 16;
+      const dCam = 3.2;
+      keyLight.shadow.camera.left = -dCam;
+      keyLight.shadow.camera.right = dCam;
+      keyLight.shadow.camera.top = dCam;
+      keyLight.shadow.camera.bottom = -dCam;
       scene.add(keyLight);
 
-      const rimLight = new THREE.PointLight(0x22d3ee, 2.6, 8);
-      rimLight.position.set(-2.4, 2.2, -1.8);
-      scene.add(rimLight);
+      const cyanRim = new THREE.PointLight(0x00f0ff, 2.8, 9.5);
+      cyanRim.position.set(-2.6, 2.3, -1.6);
+      scene.add(cyanRim);
 
-      const frontGlow = new THREE.PointLight(0x00e5ff, 1.6, 6);
-      frontGlow.position.set(0, 1.5, 2.2);
-      scene.add(frontGlow);
+      const blueFill = new THREE.PointLight(0x38bdf8, 2.1, 9.5);
+      blueFill.position.set(2.5, 1.8, -1.5);
+      scene.add(blueFill);
 
-      // Material logam hitam & neon cyan
-      const darkArmorMat = new THREE.MeshStandardMaterial({
-        color: 0x0b1722,
+      // Material PBR Robot & Laboratorium
+      const whiteArmorMat = new THREE.MeshStandardMaterial({
+        color: 0xeef4fb,
+        metalness: 0.42,
+        roughness: 0.22
+      });
+
+      const silverTrimMat = new THREE.MeshStandardMaterial({
+        color: 0x9fb3c8,
         metalness: 0.78,
         roughness: 0.28
       });
 
       const darkJointMat = new THREE.MeshStandardMaterial({
-        color: 0x132636,
-        metalness: 0.85,
-        roughness: 0.35
+        color: 0x101a29,
+        metalness: 0.84,
+        roughness: 0.34
       });
 
-      const cyanTrimMat = new THREE.MeshStandardMaterial({
+      const cyanNeonMat = new THREE.MeshStandardMaterial({
         color: 0x00e5ff,
         emissive: 0x00b8d4,
-        emissiveIntensity: 0.9,
-        metalness: 0.4,
-        roughness: 0.2
+        emissiveIntensity: 1.15,
+        metalness: 0.35,
+        roughness: 0.16
       });
 
       const visorMat = new THREE.MeshStandardMaterial({
-        color: 0x03080d,
-        metalness: 0.9,
-        roughness: 0.12
+        color: 0x02060e,
+        metalness: 0.95,
+        roughness: 0.06
       });
 
       const glowEyeMat = new THREE.MeshBasicMaterial({ color: 0x67f9ff });
       const glowMouthMat = new THREE.MeshBasicMaterial({ color: 0x00f0ff });
 
-      // Platform berdiri di bawah
-      const pedestalGroup = new THREE.Group();
-      const baseDisc = new THREE.Mesh(
-        new THREE.CylinderGeometry(1.15, 1.28, 0.12, 36),
-        darkArmorMat
+      const labWallMat = new THREE.MeshStandardMaterial({
+        color: 0x0a1426,
+        metalness: 0.55,
+        roughness: 0.42
+      });
+
+      const labPanelMat = new THREE.MeshStandardMaterial({
+        color: 0x112038,
+        metalness: 0.68,
+        roughness: 0.32
+      });
+
+      // === LABORATORIUM ROBOTIKA DETAIL ===
+      const labGroup = new THREE.Group();
+      scene.add(labGroup);
+
+      // Lantai lab dengan bayangan & cincin kerja
+      const floorMesh = new THREE.Mesh(
+        new THREE.CylinderGeometry(4.8, 4.8, 0.16, 64),
+        new THREE.MeshStandardMaterial({
+          color: 0x091324,
+          metalness: 0.72,
+          roughness: 0.26
+        })
       );
-      baseDisc.position.y = -0.06;
-      pedestalGroup.add(baseDisc);
+      floorMesh.position.y = -0.08;
+      floorMesh.receiveShadow = true;
+      labGroup.add(floorMesh);
 
-      const ringMesh = new THREE.Mesh(
-        new THREE.TorusGeometry(1.12, 0.022, 12, 48),
-        cyanTrimMat
+      const floorGrid = new THREE.GridHelper(8.5, 18, 0x00d8f0, 0x122f4d);
+      floorGrid.position.y = 0.004;
+      labGroup.add(floorGrid);
+
+      // Dinding ruangan lab melingkar + panel struktur + lampu strip
+      const roomShell = new THREE.Mesh(
+        new THREE.CylinderGeometry(4.5, 4.5, 3.8, 48, 1, true),
+        labWallMat
       );
-      ringMesh.rotation.x = Math.PI / 2;
-      ringMesh.position.y = 0.01;
-      pedestalGroup.add(ringMesh);
-      scene.add(pedestalGroup);
+      roomShell.material.side = THREE.BackSide;
+      roomShell.position.y = 1.85;
+      labGroup.add(roomShell);
 
-      // Grup utama robot
-      const robotGroup = new THREE.Group();
-      scene.add(robotGroup);
+      const wallRingMid = new THREE.Mesh(
+        new THREE.TorusGeometry(4.44, 0.035, 12, 64),
+        labPanelMat
+      );
+      wallRingMid.rotation.x = Math.PI / 2;
+      wallRingMid.position.y = 1.65;
+      labGroup.add(wallRingMid);
 
-      // Kaki Kiri & Kanan
-      function createLeg(xPos) {
-        const leg = new THREE.Group();
-        leg.position.set(xPos, 0.78, 0);
+      const wallNeonRing = new THREE.Mesh(
+        new THREE.TorusGeometry(4.42, 0.016, 10, 64),
+        cyanNeonMat
+      );
+      wallNeonRing.rotation.x = Math.PI / 2;
+      wallNeonRing.position.y = 2.55;
+      labGroup.add(wallNeonRing);
 
-        const thigh = new THREE.Mesh(
-          new THREE.BoxGeometry(0.28, 0.42, 0.3),
-          darkArmorMat
+      // Panel dinding & tiang instrumen lab di latar belakang
+      for (let i = -3; i <= 3; i++) {
+        const angle = i * 0.28;
+        const radius = 3.95;
+        const px = Math.sin(angle) * radius;
+        const pz = -Math.cos(angle) * radius;
+
+        const wallRib = new THREE.Mesh(
+          new THREE.BoxGeometry(0.14, 3.2, 0.18),
+          labPanelMat
         );
-        thigh.position.y = -0.18;
-        leg.add(thigh);
+        wallRib.position.set(px, 1.6, pz);
+        wallRib.lookAt(0, 1.6, 0);
+        labGroup.add(wallRib);
 
-        const knee = new THREE.Mesh(
-          new THREE.CylinderGeometry(0.11, 0.11, 0.32, 16),
+        if (Math.abs(i) === 1 || Math.abs(i) === 3) {
+          const lightBar = new THREE.Mesh(
+            new THREE.BoxGeometry(0.03, 1.65, 0.04),
+            cyanNeonMat
+          );
+          lightBar.position.set(px * 0.98, 1.65, pz * 0.98);
+          lightBar.lookAt(0, 1.65, 0);
+          labGroup.add(lightBar);
+        }
+      }
+
+      // Konsol / rak instrumen laboratorium di sisi kiri & kanan belakang
+      function createLabRack(side) {
+        const rack = new THREE.Group();
+        rack.position.set(side * 2.15, 0, -2.25);
+        rack.rotation.y = -side * 0.42;
+
+        const baseStand = new THREE.Mesh(
+          new THREE.BoxGeometry(0.85, 1.35, 0.42),
+          labPanelMat
+        );
+        baseStand.position.y = 0.675;
+        baseStand.castShadow = true;
+        baseStand.receiveShadow = true;
+        rack.add(baseStand);
+
+        const screenFrame = new THREE.Mesh(
+          new THREE.BoxGeometry(0.72, 0.44, 0.05),
           darkJointMat
         );
-        knee.rotation.z = Math.PI / 2;
-        knee.position.y = -0.4;
-        leg.add(knee);
+        screenFrame.position.set(0, 1.05, 0.22);
+        rack.add(screenFrame);
+
+        const screenGlow = new THREE.Mesh(
+          new THREE.PlaneGeometry(0.64, 0.36),
+          new THREE.MeshBasicMaterial({ color: 0x0b3954 })
+        );
+        screenGlow.position.set(0, 1.05, 0.248);
+        rack.add(screenGlow);
+
+        const line1 = new THREE.Mesh(
+          new THREE.BoxGeometry(0.46, 0.025, 0.01),
+          cyanNeonMat
+        );
+        line1.position.set(-0.04, 1.12, 0.252);
+        rack.add(line1);
+
+        const line2 = new THREE.Mesh(
+          new THREE.BoxGeometry(0.32, 0.025, 0.01),
+          new THREE.MeshBasicMaterial({ color: 0x38bdf8 })
+        );
+        line2.position.set(-0.11, 1.02, 0.252);
+        rack.add(line2);
+
+        return rack;
+      }
+
+      labGroup.add(createLabRack(-1), createLabRack(1));
+
+      // Pad pijakan robot di lantai lab
+      const padBase = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.92, 1.06, 0.07, 48),
+        darkJointMat
+      );
+      padBase.position.y = 0.035;
+      padBase.receiveShadow = true;
+      labGroup.add(padBase);
+
+      const padRing = new THREE.Mesh(
+        new THREE.TorusGeometry(0.93, 0.016, 12, 56),
+        cyanNeonMat
+      );
+      padRing.rotation.x = Math.PI / 2;
+      padRing.position.y = 0.072;
+      labGroup.add(padRing);
+
+      // === ROBOT R HUMAN-MODERN BERJARI ===
+      const robotGroup = new THREE.Group();
+      robotGroup.position.y = 0.07;
+      scene.add(robotGroup);
+
+      function enableShadows(root) {
+        root.traverse(obj => {
+          if (obj.isMesh) {
+            obj.castShadow = true;
+            obj.receiveShadow = true;
+          }
+        });
+      }
+
+      // Kaki Kiri & Kanan (proporsi manusia-robot seimbang)
+      function createLeg(xPos) {
+        const leg = new THREE.Group();
+        leg.position.set(xPos, 0.74, 0);
+
+        const hipJoint = new THREE.Mesh(
+          new THREE.SphereGeometry(0.115, 20, 18),
+          darkJointMat
+        );
+        leg.add(hipJoint);
+
+        const thigh = new THREE.Mesh(
+          new THREE.CapsuleGeometry(0.11, 0.22, 14, 22),
+          whiteArmorMat
+        );
+        thigh.position.y = -0.17;
+        leg.add(thigh);
+
+        const thighCuff = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.118, 0.112, 0.07, 22),
+          silverTrimMat
+        );
+        thighCuff.position.y = -0.28;
+        leg.add(thighCuff);
+
+        const kneeJoint = new THREE.Mesh(
+          new THREE.SphereGeometry(0.105, 20, 18),
+          darkJointMat
+        );
+        kneeJoint.position.y = -0.36;
+        leg.add(kneeJoint);
+
+        const kneeCap = new THREE.Mesh(
+          new THREE.SphereGeometry(0.085, 16, 14),
+          whiteArmorMat
+        );
+        kneeCap.scale.set(1.05, 0.9, 0.65);
+        kneeCap.position.set(0, -0.36, 0.065);
+        leg.add(kneeCap);
 
         const shin = new THREE.Mesh(
-          new THREE.BoxGeometry(0.25, 0.42, 0.28),
-          darkArmorMat
+          new THREE.CapsuleGeometry(0.102, 0.25, 14, 22),
+          whiteArmorMat
         );
-        shin.position.y = -0.6;
+        shin.position.y = -0.54;
         leg.add(shin);
 
         const shinStrip = new THREE.Mesh(
-          new THREE.BoxGeometry(0.04, 0.28, 0.3),
-          cyanTrimMat
+          new THREE.BoxGeometry(0.022, 0.2, 0.025),
+          cyanNeonMat
         );
-        shinStrip.position.set(0, -0.6, 0.01);
+        shinStrip.position.set(0, -0.54, 0.105);
         leg.add(shinStrip);
 
-        const foot = new THREE.Mesh(
-          new THREE.BoxGeometry(0.32, 0.12, 0.46),
+        const ankleJoint = new THREE.Mesh(
+          new THREE.SphereGeometry(0.085, 16, 14),
           darkJointMat
         );
-        foot.position.set(0, -0.74, 0.07);
+        ankleJoint.position.y = -0.68;
+        leg.add(ankleJoint);
+
+        const foot = new THREE.Mesh(
+          new THREE.CapsuleGeometry(0.095, 0.22, 12, 18),
+          whiteArmorMat
+        );
+        foot.rotation.x = Math.PI / 2;
+        foot.scale.set(1.05, 1, 0.68);
+        foot.position.set(0, -0.71, 0.075);
         leg.add(foot);
+
+        const sole = new THREE.Mesh(
+          new THREE.BoxGeometry(0.21, 0.03, 0.34),
+          darkJointMat
+        );
+        sole.position.set(0, -0.74, 0.065);
+        leg.add(sole);
 
         return leg;
       }
 
-      const leftLeg = createLeg(-0.24);
-      const rightLeg = createLeg(0.24);
+      const leftLeg = createLeg(-0.21);
+      const rightLeg = createLeg(0.21);
       robotGroup.add(leftLeg, rightLeg);
 
-      // Pinggul & Torso 3D
+      // Pinggul & Torso Berlapis
       const pelvis = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.34, 0.28, 0.18, 16),
+        new THREE.CapsuleGeometry(0.2, 0.14, 14, 22),
         darkJointMat
       );
-      pelvis.position.y = 0.86;
+      pelvis.rotation.z = Math.PI / 2;
+      pelvis.scale.set(0.85, 1, 0.95);
+      pelvis.position.y = 0.78;
       robotGroup.add(pelvis);
 
+      const waistCore = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.21, 0.23, 0.14, 24),
+        silverTrimMat
+      );
+      waistCore.position.y = 0.88;
+      robotGroup.add(waistCore);
+
       const torsoGroup = new THREE.Group();
-      torsoGroup.position.y = 0.95;
+      torsoGroup.position.y = 0.94;
       robotGroup.add(torsoGroup);
 
-      const chestArmor = new THREE.Mesh(
-        new THREE.BoxGeometry(0.84, 0.74, 0.46),
-        darkArmorMat
+      const chestShell = new THREE.Mesh(
+        new THREE.SphereGeometry(0.42, 36, 28),
+        whiteArmorMat
       );
-      chestArmor.position.y = 0.37;
-      torsoGroup.add(chestArmor);
+      chestShell.scale.set(1.16, 0.94, 0.76);
+      chestShell.position.y = 0.34;
+      torsoGroup.add(chestShell);
 
-      // Pelat dada & emblem R 3D
-      const chestCoreRing = new THREE.Mesh(
-        new THREE.TorusGeometry(0.18, 0.025, 14, 32),
-        cyanTrimMat
+      const collarRing = new THREE.Mesh(
+        new THREE.TorusGeometry(0.2, 0.025, 14, 36),
+        silverTrimMat
       );
-      chestCoreRing.position.set(0, 0.44, 0.24);
-      torsoGroup.add(chestCoreRing);
+      collarRing.rotation.x = Math.PI / 2;
+      collarRing.position.set(0, 0.66, 0.02);
+      torsoGroup.add(collarRing);
 
-      // Tekstur kanvas "R" untuk badge dada 3D
-      const rCanvas = document.createElement("canvas");
-      rCanvas.width = 128;
-      rCanvas.height = 128;
-      const rCtx = rCanvas.getContext("2d");
-      rCtx.fillStyle = "#040d14";
-      rCtx.fillRect(0, 0, 128, 128);
-      rCtx.fillStyle = "#67f9ff";
-      rCtx.font = "900 78px sans-serif";
-      rCtx.textAlign = "center";
-      rCtx.textBaseline = "middle";
-      rCtx.fillText("R", 64, 68);
-      const rTex = new THREE.CanvasTexture(rCanvas);
-      const rBadgeMesh = new THREE.Mesh(
-        new THREE.CircleGeometry(0.155, 28),
-        new THREE.MeshBasicMaterial({ map: rTex })
+      // Emblem Dada Heksagonal Gelap Berbingkai Neon + Huruf "R"
+      const chestHexFrame = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.165, 0.165, 0.04, 6),
+        cyanNeonMat
       );
-      rBadgeMesh.position.set(0, 0.44, 0.242);
-      torsoGroup.add(rBadgeMesh);
+      chestHexFrame.rotation.x = Math.PI / 2;
+      chestHexFrame.position.set(0, 0.39, 0.315);
+      torsoGroup.add(chestHexFrame);
 
-      // Bahu & Lengan Kiri/Kanan
-      function createArm(side) {
-        const arm = new THREE.Group();
-        arm.position.set(side * 0.54, 0.64, 0);
-
-        const shoulder = new THREE.Mesh(
-          new THREE.SphereGeometry(0.16, 18, 16),
-          darkJointMat
-        );
-        arm.add(shoulder);
-
-        const shoulderCap = new THREE.Mesh(
-          new THREE.BoxGeometry(0.24, 0.14, 0.3),
-          cyanTrimMat
-        );
-        shoulderCap.position.set(side * 0.03, 0.08, 0);
-        shoulderCap.rotation.z = -side * 0.25;
-        arm.add(shoulderCap);
-
-        const upperArm = new THREE.Mesh(
-          new THREE.BoxGeometry(0.18, 0.34, 0.18),
-          darkArmorMat
-        );
-        upperArm.position.y = -0.22;
-        arm.add(upperArm);
-
-        const forearm = new THREE.Mesh(
-          new THREE.BoxGeometry(0.2, 0.32, 0.2),
-          darkJointMat
-        );
-        forearm.position.y = -0.54;
-        arm.add(forearm);
-
-        const hand = new THREE.Mesh(
-          new THREE.BoxGeometry(0.16, 0.14, 0.16),
-          cyanTrimMat
-        );
-        hand.position.y = -0.75;
-        arm.add(hand);
-
-        return arm;
-      }
-
-      const leftArm = createArm(-1);
-      const rightArm = createArm(1);
-      torsoGroup.add(leftArm, rightArm);
-
-      // Kepala 3D
-      const headGroup = new THREE.Group();
-      headGroup.position.set(0, 0.82, 0);
-      torsoGroup.add(headGroup);
-
-      const neck = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.12, 0.14, 0.14, 16),
+      const chestHexPlate = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.14, 0.14, 0.048, 6),
         darkJointMat
       );
-      neck.position.y = 0.04;
-      headGroup.add(neck);
+      chestHexPlate.rotation.x = Math.PI / 2;
+      chestHexPlate.position.set(0, 0.39, 0.318);
+      torsoGroup.add(chestHexPlate);
 
-      const helmet = new THREE.Mesh(
-        new THREE.BoxGeometry(0.62, 0.52, 0.56),
-        darkArmorMat
+      const rCanvas = document.createElement("canvas");
+      rCanvas.width = 160;
+      rCanvas.height = 160;
+      const rCtx = rCanvas.getContext("2d");
+      rCtx.clearRect(0, 0, 160, 160);
+      rCtx.fillStyle = "#67f9ff";
+      rCtx.shadowColor = "#00e5ff";
+      rCtx.shadowBlur = 14;
+      rCtx.font = "900 94px system-ui, sans-serif";
+      rCtx.textAlign = "center";
+      rCtx.textBaseline = "middle";
+      rCtx.fillText("R", 80, 84);
+      const rTex = new THREE.CanvasTexture(rCanvas);
+      const rBadgeMesh = new THREE.Mesh(
+        new THREE.PlaneGeometry(0.2, 0.2),
+        new THREE.MeshBasicMaterial({ map: rTex, transparent: true })
       );
-      helmet.position.y = 0.34;
-      headGroup.add(helmet);
+      rBadgeMesh.position.set(0, 0.39, 0.345);
+      torsoGroup.add(rBadgeMesh);
 
-      const visor = new THREE.Mesh(
-        new THREE.BoxGeometry(0.54, 0.22, 0.06),
+      // Lengan Lengkap dengan Telapak, Jempol, dan 4 Jari Artikulasi
+      function createArticulatedArm(side) {
+        const arm = new THREE.Group();
+        arm.position.set(side * 0.52, 0.56, 0);
+
+        const shoulderSphere = new THREE.Mesh(
+          new THREE.SphereGeometry(0.155, 24, 20),
+          whiteArmorMat
+        );
+        arm.add(shoulderSphere);
+
+        const shoulderNeon = new THREE.Mesh(
+          new THREE.TorusGeometry(0.142, 0.014, 10, 32),
+          cyanNeonMat
+        );
+        shoulderNeon.rotation.y = Math.PI / 2;
+        shoulderNeon.position.x = side * 0.055;
+        arm.add(shoulderNeon);
+
+        const upperArm = new THREE.Mesh(
+          new THREE.CapsuleGeometry(0.088, 0.21, 14, 20),
+          silverTrimMat
+        );
+        upperArm.position.y = -0.21;
+        arm.add(upperArm);
+
+        const elbowGroup = new THREE.Group();
+        elbowGroup.position.set(0, -0.37, 0);
+        arm.add(elbowGroup);
+
+        const elbowJoint = new THREE.Mesh(
+          new THREE.SphereGeometry(0.09, 18, 16),
+          darkJointMat
+        );
+        elbowGroup.add(elbowJoint);
+
+        const forearm = new THREE.Mesh(
+          new THREE.CapsuleGeometry(0.098, 0.22, 14, 20),
+          whiteArmorMat
+        );
+        forearm.position.y = -0.14;
+        elbowGroup.add(forearm);
+
+        const wristGroup = new THREE.Group();
+        wristGroup.position.set(0, -0.29, 0);
+        elbowGroup.add(wristGroup);
+
+        const wristRing = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.072, 0.078, 0.05, 20),
+          darkJointMat
+        );
+        wristGroup.add(wristRing);
+
+        const palm = new THREE.Mesh(
+          new THREE.BoxGeometry(0.115, 0.13, 0.062),
+          whiteArmorMat
+        );
+        palm.position.y = -0.075;
+        wristGroup.add(palm);
+
+        // Jempol bersegmen (pangkal + ujung)
+        const thumbBase = new THREE.Group();
+        thumbBase.position.set(-side * 0.068, -0.065, 0.01);
+        wristGroup.add(thumbBase);
+
+        const thumbSeg1 = new THREE.Mesh(
+          new THREE.CapsuleGeometry(0.024, 0.045, 8, 12),
+          whiteArmorMat
+        );
+        thumbSeg1.position.y = 0.032;
+        thumbBase.add(thumbSeg1);
+
+        const thumbTip = new THREE.Group();
+        thumbTip.position.set(0, 0.062, 0);
+        thumbBase.add(thumbTip);
+
+        const thumbSeg2 = new THREE.Mesh(
+          new THREE.CapsuleGeometry(0.021, 0.038, 8, 12),
+          silverTrimMat
+        );
+        thumbSeg2.position.y = 0.026;
+        thumbTip.add(thumbSeg2);
+
+        // 4 Jari: telunjuk, tengah, manis, kelingking
+        const fingerSpecs = [
+          { z: 0.022, len: 0.062, r: 0.018 },
+          { z: 0.007, len: 0.068, r: 0.019 },
+          { z: -0.008, len: 0.062, r: 0.018 },
+          { z: -0.022, len: 0.05, r: 0.016 }
+        ];
+
+        const fingers = fingerSpecs.map((spec) => {
+          const base = new THREE.Group();
+          base.position.set(-side * 0.01, -0.142, spec.z);
+          wristGroup.add(base);
+
+          const phalanx1 = new THREE.Mesh(
+            new THREE.CapsuleGeometry(spec.r, spec.len * 0.55, 8, 12),
+            whiteArmorMat
+          );
+          phalanx1.position.y = -spec.len * 0.35;
+          base.add(phalanx1);
+
+          const midJoint = new THREE.Group();
+          midJoint.position.set(0, -spec.len * 0.68, 0);
+          base.add(midJoint);
+
+          const phalanx2 = new THREE.Mesh(
+            new THREE.CapsuleGeometry(spec.r * 0.9, spec.len * 0.45, 8, 12),
+            silverTrimMat
+          );
+          phalanx2.position.y = -spec.len * 0.28;
+          midJoint.add(phalanx2);
+
+          return { base, midJoint };
+        });
+
+        return { arm, elbowGroup, wristGroup, thumbBase, thumbTip, fingers };
+      }
+
+      const leftArmObj = createArticulatedArm(-1);
+      const rightArmObj = createArticulatedArm(1);
+      torsoGroup.add(leftArmObj.arm, rightArmObj.arm);
+
+      // Kepala Membulat + Visor Hitam Mengilap + Ekspresi + Ear-pods
+      const headGroup = new THREE.Group();
+      headGroup.position.set(0, 0.72, 0);
+      torsoGroup.add(headGroup);
+
+      const neckCylinder = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.105, 0.125, 0.15, 22),
+        darkJointMat
+      );
+      neckCylinder.position.y = 0.04;
+      headGroup.add(neckCylinder);
+
+      const helmetDome = new THREE.Mesh(
+        new THREE.SphereGeometry(0.38, 36, 28),
+        whiteArmorMat
+      );
+      helmetDome.scale.set(1.12, 0.96, 1.04);
+      helmetDome.position.y = 0.34;
+      headGroup.add(helmetDome);
+
+      const helmetCrest = new THREE.Mesh(
+        new THREE.BoxGeometry(0.05, 0.035, 0.48),
+        silverTrimMat
+      );
+      helmetCrest.position.set(0, 0.69, 0.02);
+      headGroup.add(helmetCrest);
+
+      const visorGlass = new THREE.Mesh(
+        new THREE.SphereGeometry(0.348, 32, 24),
         visorMat
       );
-      visor.position.set(0, 0.38, 0.27);
-      headGroup.add(visor);
+      visorGlass.scale.set(1.05, 0.76, 0.56);
+      visorGlass.position.set(0, 0.33, 0.185);
+      headGroup.add(visorGlass);
 
       const leftEye = new THREE.Mesh(
-        new THREE.BoxGeometry(0.11, 0.07, 0.03),
+        new THREE.SphereGeometry(0.058, 20, 16),
         glowEyeMat
       );
-      leftEye.position.set(-0.14, 0.38, 0.302);
+      leftEye.scale.set(0.95, 1.25, 0.4);
+      leftEye.position.set(-0.125, 0.36, 0.35);
       headGroup.add(leftEye);
 
       const rightEye = new THREE.Mesh(
-        new THREE.BoxGeometry(0.11, 0.07, 0.03),
+        new THREE.SphereGeometry(0.058, 20, 16),
         glowEyeMat
       );
-      rightEye.position.set(0.14, 0.38, 0.302);
+      rightEye.scale.set(0.95, 1.25, 0.4);
+      rightEye.position.set(0.125, 0.36, 0.35);
       headGroup.add(rightEye);
 
-      const mouthMesh = new THREE.Mesh(
-        new THREE.BoxGeometry(0.24, 0.04, 0.03),
+      const mouthCurve = new THREE.Mesh(
+        new THREE.TorusGeometry(0.075, 0.018, 12, 24, Math.PI),
         glowMouthMat
       );
-      mouthMesh.position.set(0, 0.2, 0.285);
-      headGroup.add(mouthMesh);
+      mouthCurve.rotation.z = Math.PI;
+      mouthCurve.position.set(0, 0.25, 0.35);
+      headGroup.add(mouthCurve);
 
-      // Ear pods & antena
-      const earL = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.08, 16), darkJointMat);
-      earL.rotation.z = Math.PI / 2;
-      earL.position.set(-0.34, 0.35, 0);
-      headGroup.add(earL);
+      function createEarPod(side) {
+        const ear = new THREE.Group();
+        ear.position.set(side * 0.42, 0.34, 0);
 
-      const earR = earL.clone();
-      earR.position.set(0.34, 0.35, 0);
-      headGroup.add(earR);
+        const shell = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.125, 0.135, 0.075, 24),
+          whiteArmorMat
+        );
+        shell.rotation.z = Math.PI / 2;
+        ear.add(shell);
 
-      const antenna = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.015, 0.015, 0.24, 10),
-        cyanTrimMat
-      );
-      antenna.position.set(0, 0.72, 0);
-      headGroup.add(antenna);
+        const glowRing = new THREE.Mesh(
+          new THREE.TorusGeometry(0.095, 0.015, 10, 28),
+          cyanNeonMat
+        );
+        glowRing.rotation.y = Math.PI / 2;
+        glowRing.position.x = side * 0.04;
+        ear.add(glowRing);
 
-      const antennaTip = new THREE.Mesh(
-        new THREE.SphereGeometry(0.045, 12, 12),
-        glowEyeMat
-      );
-      antennaTip.position.set(0, 0.85, 0);
-      headGroup.add(antennaTip);
+        return ear;
+      }
+
+      headGroup.add(createEarPod(-1), createEarPod(1));
+      enableShadows(robotGroup);
+
+      // Helper atur tekukan jari tangan
+      function setHandPose(handObj, mode, t) {
+        if (mode === "thumbsUp") {
+          handObj.thumbBase.rotation.set(0, 0, -0.15);
+          handObj.thumbTip.rotation.set(0, 0, -0.1);
+          handObj.fingers.forEach((f, idx) => {
+            f.base.rotation.set(0, 0, 1.35 + idx * 0.04);
+            f.midJoint.rotation.set(0, 0, 1.15);
+          });
+        } else if (mode === "salute") {
+          handObj.thumbBase.rotation.set(0.25, 0, 0.55);
+          handObj.thumbTip.rotation.set(0.1, 0, 0.25);
+          handObj.fingers.forEach((f, idx) => {
+            f.base.rotation.set(0, 0, -0.05 + idx * 0.015);
+            f.midJoint.rotation.set(0, 0, -0.04);
+          });
+        } else if (mode === "wave") {
+          const openWave = 0.15 + Math.sin(t * 10) * 0.12;
+          handObj.thumbBase.rotation.set(0, 0, -0.45);
+          handObj.thumbTip.rotation.set(0, 0, -0.2);
+          handObj.fingers.forEach((f, idx) => {
+            f.base.rotation.set(0, 0, -openWave - idx * 0.03);
+            f.midJoint.rotation.set(0, 0, -0.12);
+          });
+        } else {
+          // Relaks alami dengan sedikit tekukan jari
+          handObj.thumbBase.rotation.set(0.15, 0, 0.25);
+          handObj.thumbTip.rotation.set(0.1, 0, 0.15);
+          handObj.fingers.forEach((f, idx) => {
+            f.base.rotation.set(0, 0, 0.35 + idx * 0.04);
+            f.midJoint.rotation.set(0, 0, 0.32);
+          });
+        }
+      }
 
       function resizeRenderer() {
         const w = stage3d.clientWidth || 320;
@@ -1064,7 +1527,6 @@
       resizeRenderer();
       window.addEventListener("resize", resizeRenderer);
 
-      // Penghitung FPS real-time
       let frames = 0;
       let lastFpsTime = performance.now();
       let blinkTimer = 0;
@@ -1082,50 +1544,94 @@
 
         const t = now * 0.001;
 
-        // Gerakan berdiri & napas halus
-        const breath = Math.sin(t * 2.2) * 0.02;
-        robotGroup.position.y = breath;
-        robotGroup.rotation.y = Math.sin(t * 0.7) * 0.18;
+        // Reset postur dasar
+        const breath = Math.sin(t * 2.1) * 0.018;
+        robotGroup.position.set(0, 0.07 + breath, 0);
+        robotGroup.rotation.set(0, Math.sin(t * 0.65) * 0.12, 0);
+        torsoGroup.rotation.set(0, 0, 0);
+        headGroup.rotation.set(0, 0, 0);
+
+        leftLeg.rotation.set(0, 0, 0);
+        rightLeg.rotation.set(0, 0, 0);
+
+        leftArmObj.arm.rotation.set(0.08, 0, 0.1);
+        leftArmObj.elbowGroup.rotation.set(-0.26, 0, 0);
+        leftArmObj.wristGroup.rotation.set(0, 0, 0);
+
+        rightArmObj.arm.rotation.set(0.08, 0, -0.1);
+        rightArmObj.elbowGroup.rotation.set(-0.26, 0, 0);
+        rightArmObj.wristGroup.rotation.set(0, 0, 0);
+
+        setHandPose(leftArmObj, "relax", t);
+        setHandPose(rightArmObj, "relax", t);
 
         // Kedipan mata berkala
         blinkTimer += 0.016;
-        if (blinkTimer > 4.2) {
-          const blinkPhase = (blinkTimer - 4.2) / 0.16;
-          if (blinkPhase <= 1) {
-            const scaleY = Math.max(0.08, Math.abs(Math.cos(blinkPhase * Math.PI)));
-            leftEye.scale.y = scaleY;
-            rightEye.scale.y = scaleY;
+        if (blinkTimer > 3.8) {
+          const phase = (blinkTimer - 3.8) / 0.16;
+          if (phase <= 1) {
+            const sY = Math.max(0.1, Math.abs(Math.cos(phase * Math.PI)));
+            leftEye.scale.y = sY * 1.25;
+            rightEye.scale.y = sY * 1.25;
           } else {
-            leftEye.scale.y = 1;
-            rightEye.scale.y = 1;
+            leftEye.scale.y = 1.25;
+            rightEye.scale.y = 1.25;
             blinkTimer = 0;
           }
         }
 
-        // Respon visual saat mendengarkan atau berbicara
+        // Pose khusus: jempol, berjalan, hormat, dadah
+        if (activePose === "jempol") {
+          rightArmObj.arm.rotation.set(-1.12, 0.2, -0.22);
+          rightArmObj.elbowGroup.rotation.set(-0.48, 0, 0);
+          rightArmObj.wristGroup.rotation.set(0.25, 0, -0.35);
+          setHandPose(rightArmObj, "thumbsUp", t);
+          headGroup.rotation.z = -0.06;
+          rightEye.scale.y = 0.25;
+        } else if (activePose === "berjalan") {
+          const walkCycle = t * 6.2;
+          leftLeg.rotation.x = Math.sin(walkCycle) * 0.52;
+          rightLeg.rotation.x = -Math.sin(walkCycle) * 0.52;
+          leftArmObj.arm.rotation.x = -Math.sin(walkCycle) * 0.44;
+          rightArmObj.arm.rotation.x = Math.sin(walkCycle) * 0.44;
+          robotGroup.position.y = 0.07 + Math.abs(Math.cos(walkCycle)) * 0.04;
+          robotGroup.position.z = Math.sin(t * 1.0) * 0.16;
+        } else if (activePose === "hormat") {
+          rightArmObj.arm.rotation.set(-1.48, -0.28, -0.35);
+          rightArmObj.elbowGroup.rotation.set(-1.32, 0, 0.22);
+          rightArmObj.wristGroup.rotation.set(0, -0.2, 0.2);
+          setHandPose(rightArmObj, "salute", t);
+          torsoGroup.rotation.y = -0.07;
+        } else if (activePose === "dadah") {
+          rightArmObj.arm.rotation.set(-2.05, 0, -0.45);
+          rightArmObj.elbowGroup.rotation.set(-0.32, 0, Math.sin(t * 11) * 0.42);
+          setHandPose(rightArmObj, "wave", t);
+          headGroup.rotation.z = Math.sin(t * 5.5) * 0.07;
+        }
+
+        // Mode bicara / mendengar / diam
         if (robotMode === "speaking") {
-          const talkPulse = 0.6 + Math.abs(Math.sin(t * 16)) * 1.4;
-          mouthMesh.scale.y = talkPulse;
-          mouthMesh.scale.x = 0.9 + Math.abs(Math.cos(t * 12)) * 0.35;
-          torsoGroup.rotation.x = Math.sin(t * 8) * 0.04;
-          headGroup.rotation.y = Math.sin(t * 5) * 0.14;
-          leftArm.rotation.x = Math.sin(t * 6) * 0.14;
-          rightArm.rotation.x = -Math.sin(t * 6) * 0.14;
+          const talkScale = 0.75 + Math.abs(Math.sin(t * 15)) * 1.15;
+          mouthCurve.scale.set(1 + Math.abs(Math.cos(t * 11)) * 0.25, talkScale, 1);
+          if (activePose === "netral") {
+            headGroup.rotation.y = Math.sin(t * 4.5) * 0.14;
+            torsoGroup.rotation.x = Math.sin(t * 7) * 0.03;
+            leftArmObj.arm.rotation.x = Math.sin(t * 5.5) * 0.14;
+            rightArmObj.arm.rotation.x = -Math.sin(t * 5.5) * 0.14;
+          }
         } else if (robotMode === "listening") {
-          mouthMesh.scale.y = 1;
-          mouthMesh.scale.x = 1;
-          headGroup.rotation.z = 0.09 + Math.sin(t * 4) * 0.03;
-          headGroup.rotation.y = Math.sin(t * 2.5) * 0.12;
-          leftArm.rotation.x = 0.04;
-          rightArm.rotation.x = 0.04;
+          mouthCurve.scale.set(1, 1, 1);
+          if (activePose === "netral") {
+            headGroup.rotation.z = 0.1 + Math.sin(t * 3.5) * 0.03;
+            headGroup.rotation.y = Math.sin(t * 2.2) * 0.12;
+          }
         } else {
-          mouthMesh.scale.y = 1;
-          mouthMesh.scale.x = 1;
-          headGroup.rotation.z = 0;
-          headGroup.rotation.y = Math.sin(t * 1.1) * 0.1;
-          torsoGroup.rotation.x = 0;
-          leftArm.rotation.x = Math.sin(t * 1.6) * 0.04;
-          rightArm.rotation.x = -Math.sin(t * 1.6) * 0.04;
+          mouthCurve.scale.set(1, 1, 1);
+          if (activePose === "netral") {
+            headGroup.rotation.y = Math.sin(t * 1.2) * 0.1;
+            leftArmObj.arm.rotation.x = Math.sin(t * 1.6) * 0.05;
+            rightArmObj.arm.rotation.x = -Math.sin(t * 1.6) * 0.05;
+          }
         }
 
         renderer.render(scene, camera);
